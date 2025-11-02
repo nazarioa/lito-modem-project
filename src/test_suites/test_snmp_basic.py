@@ -1,17 +1,8 @@
 import os
-from pysnmp.hlapi.asyncio import ContextData, SnmpEngine
-from pysnmp.hlapi.v1arch import CommunityData, UdpTransportTarget, ObjectType, ObjectIdentity, get_cmd
-
-'''
-from pysnmp.hlapi.asyncio import ContextData, SnmpEngine, get_cmd
-# from pysnmp.hlapi.v3arch import CommunityData, UdpTransportTarget, ObjectType, ObjectIdentity
-# from pysnmp.hlapi.v1arch import CommunityData, UdpTransportTarget, ObjectType, ObjectIdentity, getCmd
-from pysnmp.hlapi.v1arch import *
-from pysnmp.hlapi.v1arch.asyncio import UdpTransportTarget
-'''
+from pysnmp.hlapi import *
 
 def snmp_get(oid, host, community='public'):
-    iterator = get_cmd(
+    iterator = getCmd(
         SnmpEngine(),
         CommunityData(community, mpModel=0),
         UdpTransportTarget((host, 161)),
