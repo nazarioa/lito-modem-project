@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  snmp-sim:
+    build: ./src/snmpsim
+    container_name: snmp-sim
+    ports:
+      - "161:161/udp"
+    networks:
+      - snmpnet
+
+  snmp-tests:
+    build: ./src/test_suites
+    container_name: snmp-tests
+    depends_on:
+      - snmp-sim
+    environment:
+      - SNMP_TARGET=snmp-sim
+    networks:
+      - snmpnet
+    command: ["pytest", "-v", "--maxfail=1", "--disable-warnings"]
+
+networks:
+  snmpnet:
+    driver: bridge
