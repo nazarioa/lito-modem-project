@@ -12,7 +12,7 @@ from pysnmp.hlapi.v1arch.asyncio import UdpTransportTarget
 def snmp_get(oid, host, port, community='public'):
     iterator = getCmd(
         SnmpEngine(),
-        CommunityData(community, mpModel=0),
+        CommunityData(community, mpModel=1),
         UdpTransportTarget((host, port)),
         ContextData(),
         ObjectType(ObjectIdentity(oid))
