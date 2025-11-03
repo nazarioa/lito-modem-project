@@ -9,11 +9,11 @@ from pysnmp.hlapi.v1arch import *
 from pysnmp.hlapi.v1arch.asyncio import UdpTransportTarget
 '''
 
-def snmp_get(oid, host, community='public'):
+def snmp_get(oid, host, port, community='public'):
     iterator = getCmd(
         SnmpEngine(),
         CommunityData(community, mpModel=0),
-        UdpTransportTarget((host, 161)),
+        UdpTransportTarget((host, port)),
         ContextData(),
         ObjectType(ObjectIdentity(oid))
     )
@@ -26,5 +26,5 @@ def snmp_get(oid, host, community='public'):
 
 def test_system_description():
     host = os.getenv("SNMP_TARGET", "localhost")
-    value = snmp_get("1.3.6.1.2.1.1.1.0", host)
+    value = snmp_get("1.3.6.1.2.1.1.1.0", host, 1161)
     assert "Simulator" in value, f"Unexpected sysDescr: {value}"
