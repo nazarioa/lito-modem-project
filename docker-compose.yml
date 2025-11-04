@@ -4,7 +4,7 @@ services:
     build: ./src/snmpsim
     container_name: snmp-sim
     ports:
-      - "161:161/udp"
+      - "1161:1161/udp"
     networks:
       - snmpnet
 
