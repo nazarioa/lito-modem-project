@@ -1,2 +1,13 @@
+certifi==2025.10.5
+charset-normalizer==3.4.4
+idna==3.11
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+ply==3.11
+pyasn1==0.4.1
+pycryptodomex==3.23.0
+pysmi==1.6.2
+pysnmp==4.4.12
+requests==2.32.5
+urllib3==2.5.0
 pytest
-pysnmp
